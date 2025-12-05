@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuthStore } from '../store/authStore';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Users, Calculator, FileText } from 'lucide-react';
+import { LogOut, Users, Calculator, FileText, List } from 'lucide-react';
 
 const HRDashboard: React.FC = () => {
   const { user, logout } = useAuthStore();
@@ -82,7 +82,7 @@ const HRDashboard: React.FC = () => {
               <button className="btn-primary">
                 Process Payroll
               </button>
-              <button className="btn-secondary">
+              <button className="btn-secondary" onClick={() => navigate('/dashboard/employee-list')}>
                 Manage Employees
               </button>
               <button className="btn-secondary">
