@@ -5,6 +5,7 @@ import { UserRole } from './types/auth';
 import LoginPage from './pages/LoginPage';
 import HRDashboard from './pages/HRDashboard';
 import EmployeeDashboard from './pages/EmployeeDashboard';
+import EmployeeListDashboard from './pages/EmployeeListDashboard';
 
 // Protected Route Component
 const ProtectedRoute: React.FC<{
@@ -49,6 +50,15 @@ function App() {
             element={
               <ProtectedRoute allowedRoles={[UserRole.Employee]}>
                 <EmployeeDashboard />
+              </ProtectedRoute>
+            }
+          />
+          
+          <Route
+            path="/dashboard/employee-list"
+            element={
+              <ProtectedRoute allowedRoles={[UserRole.HR, UserRole.Admin]}>
+                <EmployeeListDashboard />
               </ProtectedRoute>
             }
           />
